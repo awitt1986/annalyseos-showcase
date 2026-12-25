@@ -41,6 +41,21 @@ I started designing AnnalyseOS in September 2026, before it was a class project,
 - **Instructor Load Guard:** teacher-side digests and grading packets, so supporting students doesn't add to an instructor's workload.
 - **Supporter Role:** one engine with two settings: a teacher for students, or a caregiver for people living with memory loss.
 
+### New: Nonprofit Staff Mode (December 2026)
+
+The same continuity idea, pointed at small nonprofit teams that have more problems than people. Each part follows one rule I hold myself to when using AI at work:
+
+| Rule | What the code does |
+|---|---|
+| **Leave them stronger** | Exports a reusable template kit staff keep using after the helper leaves |
+| **Show your thinking** | Orders incoming requests (safety first, then real deadlines, then people affected) and writes a one-line "why" for each |
+| **Measure value** | Tracks minutes saved per task, and won't claim savings with fewer than 3 samples |
+| **Security eye** | Names, emails and phone numbers become placeholders like `[PERSON_1]` before anything reaches a model; nothing is sent until a named person approves |
+| **Honest about AI** | Logs each AI mistake (made-up fact, wrong number, over-promise, wrong owner, privacy) and how it was caught |
+| **Remember the mission** | Every reason names how many people a request affects |
+
+**Interchangeable by design:** one engine with swappable organization profiles. It ships with a food bank profile and an MGCCC profile, and any new organization (for example a free clinic) loads from a small settings file without code changes. 18 new tests cover it, all passing in continuous integration.
+
 ## Architecture
 
 ```mermaid
@@ -67,7 +82,7 @@ The Welcome back screen and Next-Action Engine use an **append-only event log**,
 | Smart Router, 5-fold cross-validation, 5 classes (chance = 20%) | **71.7%** |
 | Waypoint grounding | Invented certification → "I'm not aware of that one"; real exam codes pass |
 | Output rail | A reply containing a test card number is withheld and logged |
-| Automated tests | **176 passing** in continuous integration, including regression tests for bugs I found and fixed |
+| Automated tests | **176 passing** in continuous integration, including regression tests for bugs I found and fixed, plus 18 for Nonprofit Staff Mode |
 
 I report the held-out score, not the development-set score, because the development set was used to write the rules.
 
